@@ -1,0 +1,22 @@
+name: build-ios
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xtool-org/tap/xtool
+      - run: |
+          xcodebuild -version
+          xtool --version
+      - run: xtool dev build --ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ProofHello-ipa
+          path: xtool/ProofHello.ipa
+          retention-days: 7
+          if-no-files-found: error
